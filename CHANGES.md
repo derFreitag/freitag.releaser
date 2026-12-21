@@ -2,6 +2,18 @@
 
 <!-- towncrier release notes start -->
 
+## 4.1.2 (2026-12-21)
+
+
+### Bug fixes
+
+- When checking news entries filenames, drop the leading dot whenever there is a numbered suffix @gforcada 
+
+
+### Internal
+
+- Update project dependencies and ensure tests pass @gforcada 
+
 ## 4.1.1 (2026-09-29)
 
 
