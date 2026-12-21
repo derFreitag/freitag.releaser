@@ -11,7 +11,6 @@ import os
 import subprocess
 import sys
 
-
 logger = logging.getLogger(__name__)
 
 
@@ -165,7 +164,7 @@ def get_latest_tag(repo, branch):
         # get the second to last commit
         # for the way get_compact_git_history gets the commit before
         # the earliest you pass
-        commits = [c for c in repo.iter_commits()]
+        commits = [*repo.iter_commits()]
         latest_tag = commits[-2].hexsha
 
     return latest_tag

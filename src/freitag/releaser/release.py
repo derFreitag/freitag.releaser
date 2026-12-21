@@ -21,7 +21,6 @@ import re
 import sys
 import time
 
-
 logger = logging.getLogger(__name__)
 
 DISTRIBUTION = '\033[1;91m{0}\033[0m'
@@ -380,9 +379,15 @@ class FullRelease:
                 )
 
     def check_news_entries(self):
-        """Check that all distributions to be released, have entries on the news/ folder.
-        """
-        news_entries_suffixes = ('.breaking', '.bugfix', '.feature', '.internal', '.documentation', '.tests')
+        """Check that all distributions to be released, have entries on the news/ folder."""
+        news_entries_suffixes = (
+            '.breaking',
+            '.bugfix',
+            '.feature',
+            '.internal',
+            '.documentation',
+            '.tests',
+        )
         logger.info('')
         msg = 'Check news entries'
         logger.info(msg)
@@ -397,12 +402,13 @@ class FullRelease:
                     continue
                 if item.suffix in news_entries_suffixes:
                     break
-                if int(item.suffix[1:]) and item.name.split('.')[-2] in news_entries_suffixes:
+                if (
+                    int(item.suffix[1:])
+                    and item.name.split('.')[-2] in news_entries_suffixes
+                ):
                     break
             else:
-                raise ValueError(
-                    f'{dist_name} has no entries in news/ folder'
-                )
+                raise ValueError(f'{dist_name} has no entries in news/ folder')
 
     def report_whats_to_release(self):
         """Report which distributions are about to be released"""

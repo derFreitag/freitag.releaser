@@ -12,7 +12,6 @@ import os
 import shutil
 import unittest
 
-
 BUILDOUT_FILE_CONTENTS = """
 [versions]
 

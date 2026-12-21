@@ -53,20 +53,20 @@ class TestUtils(unittest.TestCase):
     def test_update_branch(self):
         """Check that branch really gets updated"""
         # local has one commit
-        commits = len([c for c in self.user_repo.iter_commits()])
+        commits = len([*self.user_repo.iter_commits()])
         self.assertEqual(commits, 1)
 
         # add a commit upstream
         self._commit(self.remote_repo, msg='Second commit')
         self.remote_repo.remote().push()
-        commits = len([c for c in self.remote_repo.iter_commits()])
+        commits = len([*self.remote_repo.iter_commits()])
         self.assertEqual(commits, 2)
 
         # update the branch
         update_branch(self.user_repo, 'main')
 
         # local has two commits now as well
-        commits = len([c for c in self.user_repo.iter_commits()])
+        commits = len([*self.user_repo.iter_commits()])
         self.assertEqual(commits, 2)
 
     def test_update_non_existing_branch(self):
@@ -157,7 +157,7 @@ class TestUtils(unittest.TestCase):
 
         # use the context manager to check that only some commits are fetched
         with git_repo(self.source, depth=2) as repo:
-            commits = [c for c in repo.iter_commits()]
+            commits = [*repo.iter_commits()]
             self.assertEqual(len(commits), 2)
 
     def test_git_repo_context_manager_full(self):
@@ -167,12 +167,12 @@ class TestUtils(unittest.TestCase):
             self._commit(self.user_repo, msg=f'Commit {i}')
         self.user_repo.remote().push()
 
-        total_commits = len([c for c in self.user_repo.iter_commits()])
+        total_commits = len([*self.user_repo.iter_commits()])
 
         # use the context manager to check that only some commits are fetched
         with git_repo(self.source, shallow=False) as repo:
             repo.git.checkout('main')
-            commits = [c for c in repo.iter_commits()]
+            commits = [*repo.iter_commits()]
             self.assertEqual(len(commits), total_commits)
 
     def test_wrap_folder_context_manager(self):
