@@ -55,6 +55,8 @@ class BaseTest(unittest.TestCase):
         self.remote_buildout_repo.remote().push('main:refs/heads/main')
 
         self.user_buildout_repo = self.buildout_repo.clone(mkdtemp())
+        self.user_buildout_repo.git.config('--local', 'user.name', 'Test User')
+        self.user_buildout_repo.git.config('--local', 'user.email', 'test@example.com')
 
     def tearDown(self):
         shutil.rmtree(self.buildout_repo.working_dir)
