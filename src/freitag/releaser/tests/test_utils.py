@@ -18,11 +18,10 @@ import unittest
 
 class TestUtils(unittest.TestCase):
     def setUp(self):
-        self.upstream_repo = Repo.init(mkdtemp(), bare=True)
+        self.upstream_repo = Repo.init(mkdtemp(), bare=True, initial_branch='main')
 
         self.remote_repo = self.upstream_repo.clone(mkdtemp())
         self._commit(self.remote_repo, msg='First commit')
-        self.remote_repo.create_head('main')
         self.remote_repo.remote().push('main:refs/heads/main')
 
         self.user_repo = self.upstream_repo.clone(mkdtemp())
@@ -182,6 +181,12 @@ class TestUtils(unittest.TestCase):
 
         with wrap_folder(test_folder):
             self.assertEqual(os.getcwd(), test_folder)
+
+        self.assertEqual(os.getcwd(), current_dir)
+
+        with self.assertRaises(RuntimeError):
+            with wrap_folder(test_folder):
+                raise RuntimeError('Failed while inside the folder')
 
         self.assertEqual(os.getcwd(), current_dir)
 

@@ -224,9 +224,10 @@ def wrap_folder(new_folder):
     current_directory = os.getcwd()
     os.chdir(new_folder)
 
-    yield
-
-    os.chdir(current_directory)
+    try:
+        yield
+    finally:
+        os.chdir(current_directory)
 
 
 @contextmanager

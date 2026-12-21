@@ -43,7 +43,7 @@ utils.TESTMODE = True
 
 class BaseTest(unittest.TestCase):
     def setUp(self):
-        self.buildout_repo = Repo.init(mkdtemp(), bare=True)
+        self.buildout_repo = Repo.init(mkdtemp(), bare=True, initial_branch='main')
 
         self.remote_buildout_repo = self.buildout_repo.clone(mkdtemp())
         self._commit(
@@ -52,7 +52,6 @@ class BaseTest(unittest.TestCase):
             filename='develop.cfg',
             msg='First commit',
         )
-        self.remote_buildout_repo.create_head('main')
         self.remote_buildout_repo.remote().push('main:refs/heads/main')
 
         self.user_buildout_repo = self.buildout_repo.clone(mkdtemp())
@@ -714,7 +713,7 @@ class TestFullRelease(BaseTest):
         buildout_path = self.user_buildout_repo.working_tree_dir
 
         # create the fake batou repository
-        remote_batou = Repo.init(mkdtemp(), bare=True)
+        remote_batou = Repo.init(mkdtemp(), bare=True, initial_branch='main')
 
         # clone the fake batou repository and add the versions.cfg
         tmp_batou_repo = remote_batou.clone(mkdtemp())
@@ -726,7 +725,6 @@ class TestFullRelease(BaseTest):
             versions.write('[versions]')
         tmp_batou_repo.index.add([file_path])
         tmp_batou_repo.index.commit('lalala')
-        tmp_batou_repo.create_head('main')
         tmp_batou_repo.remote().push('main:refs/heads/main')
 
         shutil.rmtree(tmp_batou_repo.working_dir)
